@@ -157,7 +157,17 @@
 
             <section class="mb-6">
                 <p class="text-xs italic text-gray-600 text-center">
-                    Con la sottoscrizione del presente documento/verbale di fine lavori, il Committente dichiara di aver verificato l'opera installata in ogni sua parte e di attestarne la corretta e completa esecuzione a regola d'arte, come da accordi e specifiche tecniche, sollevando l'Appaltatore da ogni responsabilità per vizi o difformità riconoscibili al momento della verifica. L'accettazione dell'opera senza riserve esonera l'Appaltatore dalla garanzia per i vizi e le difformità che erano noti al Committente o che avrebbero potuto essere facilmente riconosciuti al momento del collaudo/verifica dell'installazione. Eventuali difetti o vizi non apparenti dovranno essere denunciati per iscritto all'Appaltatore, a pena di decadenza, entro e non oltre otto giorni dalla loro scoperta.
+                    Con la sottoscrizione del presente report di fine intervento, il Cliente dichiara:
+                    <br><br>
+                    1. che sul prodotto sono state eseguite esclusivamente le operazioni indicate alla voce "tipo di intervento" nonché quelle di controllo del regolare funzionamento, senza alcuna modifica strutturale o alterazione delle caratteristiche tecniche;
+                    <br><br>
+                    2. che il Responsabile del punto vendita è stato presente per tutta la durata dell'intervento, ha supervisionato le operazioni effettuate e i relativi maneggiamenti di denaro, sollevando il manutentore da ogni responsabilità in ordine a eventuali ammanchi o contestazioni relativi al denaro contenuto nel prodotto;
+                    <br><br>
+                    3. di aver ricevuto, laddove si sia in ipotesi di installazione del prodotto, la formazione sul funzionamento dello stesso;
+                    <br><br>
+                    4. di aver verificato, al termine dell'intervento del manutentore, il regolare funzionamento del prodotto in ogni sua parte;
+                    <br><br>
+                    5. che resta salva la garanzia pari a mesi 3 (tre) del componente riparato, a 6 (sei) mesi laddove sostituito nel rispetto dei termini richiesti dal prodotto con un analogo pezzo rigenerato e a 1 (uno) anno laddove sostituito con un pezzo nuovo.
                 </p>
             </section>
 
@@ -503,8 +513,8 @@
                 }
 
                 // Linea orizzontale
-                function rule(spaceAfter = 4) {
-                    y += 3;
+                function rule(spaceAfter = 3) {
+                    y += 2;
                     doc.setDrawColor(...SEP); doc.setLineWidth(0.25);
                     doc.line(ML, y, PW-MR, y);
                     y += spaceAfter;
@@ -512,23 +522,23 @@
 
                 // Titolo di sezione con banda colorata
                 function secHead(text) {
-                    need(14);
+                    need(11);
                     doc.setFillColor(224, 235, 255);
-                    doc.rect(ML, y-3, CW, 9, 'F');
-                    doc.setFont('helvetica','bold'); doc.setFontSize(10); doc.setTextColor(...BL);
-                    doc.text(text.toUpperCase(), ML+2, y+3);
-                    y += 10;
+                    doc.rect(ML, y-2.5, CW, 7, 'F');
+                    doc.setFont('helvetica','bold'); doc.setFontSize(9); doc.setTextColor(...BL);
+                    doc.text(text.toUpperCase(), ML+2, y+2.2);
+                    y += 8;
                 }
 
                 // Riga label + valore
                 function row(label, value, lw=65) {
-                    need(7);
-                    doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...G6);
+                    need(5.5);
+                    doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...G6);
                     doc.text(String(label), ML, y);
-                    doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...G8);
+                    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...G8);
                     const v = String(value||'N/D');
                     doc.text(doc.splitTextToSize(v, CW-lw)[0], ML+lw, y);
-                    y += 6.5;
+                    y += 5.2;
                 }
 
                 // Testo wrappato
@@ -550,30 +560,30 @@
                     }
                 }
 
-                // ── PAGINA 1: Intestazione + Dati principali ──────────
+                // ── PAGINA 1: Intestazione + Dati principali (layout compatto, max 2 pagine) ──
 
                 // Logo
                 try {
                     const lb = await urlToJpeg("https://media.licdn.com/dms/image/v2/D4D3DAQEsFzk-rfZ1kA/image-scale_191_1128/image-scale_191_1128/0/1659347807506/cashmatic_s_r_l__cover?e=2147483647&v=beta&t=_a54S3ocYo1yoOedGAH4ZXtO0N5wN_Do9o0NuEPR8kE");
                     const d  = await getImgSize(lb);
-                    const lh = 16, lw = (d.w*lh)/d.h;
+                    const lh = 11, lw = (d.w*lh)/d.h;
                     doc.addImage(lb,'JPEG',(PW-lw)/2, y, lw, lh);
-                    y += lh + 5;
+                    y += lh + 7;
                 } catch {
-                    doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...BL);
-                    doc.text('Cashmatic S.p.a.',PW/2,y+5,{align:'center'}); y+=12;
+                    doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(...BL);
+                    doc.text('Cashmatic S.p.a.',PW/2,y+5,{align:'center'}); y+=14;
                 }
 
                 // Titolo
-                doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...G8);
+                doc.setFont('helvetica','bold'); doc.setFontSize(13); doc.setTextColor(...G8);
                 doc.text('RAPPORTINO DI INTERVENTO', PW/2, y, {align:'center'});
-                y += 8;
-                rule(5);
+                y += 6;
+                rule(3);
 
                 // ── Blocco due colonne: Manutentore | Cliente ─────────
                 const cHalf = (CW-6)/2;
                 const yBox  = y;
-                const boxH  = 36;
+                const boxH  = 27;
 
                 doc.setFillColor(...BGS);
                 doc.setDrawColor(...SEP); doc.setLineWidth(0.2);
@@ -581,9 +591,9 @@
                 doc.rect(ML+cHalf+6, yBox, cHalf, boxH, 'FD');
 
                 // Intestazioni colonne
-                doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...BL);
-                doc.text('INSTALLATORE / MANUTENTORE', ML+2,   yBox+5);
-                doc.text('CLIENTE FINALE',              ML+cHalf+8, yBox+5);
+                doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...BL);
+                doc.text('INSTALLATORE / MANUTENTORE', ML+2,   yBox+4.5);
+                doc.text('CLIENTE FINALE',              ML+cHalf+8, yBox+4.5);
 
                 const manA = [formData.get('manutentore_citta'), formData.get('manutentore_indirizzo_via')].filter(Boolean).join(', ');
                 const cliA = [formData.get('cliente_citta'),     formData.get('cliente_indirizzo_via')    ].filter(Boolean).join(', ');
@@ -591,24 +601,24 @@
                 const leftFields  = [['Rag. Sociale:',formData.get('manutentore_ragione_sociale')],['Indirizzo:',manA],['P. IVA:',formData.get('manutentore_piva')]];
                 const rightFields = [['Rag. Soc./Insegna:',formData.get('cliente_ragione_sociale')],['Ind. P.Vendita:',cliA],['P. IVA / CF:',formData.get('cliente_piva')]];
 
-                let yL = yBox+10, yR = yBox+10;
+                let yL = yBox+8.5, yR = yBox+8.5;
                 leftFields.forEach(([lbl,val]) => {
-                    doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(...G6);
+                    doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(...G6);
                     doc.text(lbl, ML+2, yL);
-                    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...G8);
-                    doc.text(doc.splitTextToSize(String(val||'N/D'), cHalf-4)[0], ML+2, yL+4);
-                    yL += 9;
+                    doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...G8);
+                    doc.text(doc.splitTextToSize(String(val||'N/D'), cHalf-4)[0], ML+2, yL+3.6);
+                    yL += 7;
                 });
                 rightFields.forEach(([lbl,val]) => {
-                    doc.setFont('helvetica','bold'); doc.setFontSize(7); doc.setTextColor(...G6);
+                    doc.setFont('helvetica','bold'); doc.setFontSize(6.5); doc.setTextColor(...G6);
                     doc.text(lbl, ML+cHalf+8, yR);
-                    doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...G8);
-                    doc.text(doc.splitTextToSize(String(val||'N/D'), cHalf-4)[0], ML+cHalf+8, yR+4);
-                    yR += 9;
+                    doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(...G8);
+                    doc.text(doc.splitTextToSize(String(val||'N/D'), cHalf-4)[0], ML+cHalf+8, yR+3.6);
+                    yR += 7;
                 });
 
-                y = yBox + boxH + 4;
-                rule(4);
+                y = yBox + boxH + 3;
+                rule(3);
 
                 // ── Data e Orari ──────────────────────────────────────
                 const dateRaw = formData.get('data');
@@ -620,13 +630,13 @@
                 const colW3 = CW/3;
                 timeFields.forEach(([lbl,val],i) => {
                     const cx = ML + i*colW3;
-                    doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...G6);
+                    doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...G6);
                     doc.text(lbl, cx, y);
-                    doc.setFont('helvetica','bold'); doc.setFontSize(14); doc.setTextColor(...BL);
-                    doc.text(String(val||'—'), cx, y+7);
+                    doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(...BL);
+                    doc.text(String(val||'—'), cx, y+6);
                 });
-                y += 14;
-                rule(4);
+                y += 11;
+                rule(3);
 
                 // ── Seriali ───────────────────────────────────────────
                 secHead('Seriali Prodotti');
@@ -635,63 +645,76 @@
                 const s3 = formData.get('seriale_3'); if(s3) row('Seriale 3:', s3);
                 const s4 = formData.get('seriale_4'); if(s4) row('Seriale 4:', s4);
                 const s5 = formData.get('seriale_5'); if(s5) row('Seriale 5:', s5);
-                rule(4);
+                rule(3);
 
                 // ── Tipo Intervento ───────────────────────────────────
                 secHead('Tipo Intervento');
                 const tipi = formData.getAll('tipo_intervento');
-                doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...G8);
+                doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(...G8);
                 doc.text(tipi.length ? tipi.join('   •   ') : 'Nessuno selezionato', ML, y);
-                y += 7;
-                rule(4);
+                y += 6;
+                rule(3);
 
                 // ── Note ──────────────────────────────────────────────
                 secHead('Note Intervento');
-                wrapText(formData.get('note') || 'Nessuna nota.', 9.5, G8, 5.5);
-                y += 3;
-                rule(4);
+                wrapText(formData.get('note') || 'Nessuna nota.', 9, G8, 4.8);
+                y += 2;
+                rule(3);
 
-                // ── Immagini ──────────────────────────────────────────
+                // ── Immagini (dimensione fissa, senza deformazione) ───
                 if (imageFiles.length > 0) {
-                    need(15);
+                    const n       = imageFiles.length;
+                    const gap     = 4;
+                    const slotW   = (CW - gap*(n-1)) / n;
+                    const slotH   = 40; // altezza massima fissa per riga di immagini
+                    const headerH = 10;
+
+                    // Se header + immagini non entrano nella pagina corrente, vai a pagina nuova
+                    if (y + headerH + slotH > FOOT) { doc.addPage(); y = MT; }
+
                     secHead('Immagini Allegate');
 
-                    const n    = imageFiles.length;
-                    const gap  = 4;
-                    const imgW = (CW - gap*(n-1)) / n;
-                    const imgH = imgW * 0.68;
-
-                    // Se non entrano, nuova pagina
-                    if (y + imgH > FOOT) { doc.addPage(); y = MT; }
-
+                    // Carica dimensioni reali e disegna mantenendo le proporzioni (contain, centrato)
                     let ix = ML;
                     for (let i=0; i<n; i++) {
-                        const b64 = await fileToB64(imageFiles[i]);
-                        const ext = imageFiles[i].type.includes('png') ? 'PNG' : 'JPEG';
-                        doc.setFillColor(215,215,215);
-                        doc.rect(ix, y, imgW, imgH, 'F');
-                        doc.addImage(b64, ext, ix, y, imgW, imgH, undefined, 'MEDIUM');
-                        ix += imgW + gap;
+                        const b64  = await fileToB64(imageFiles[i]);
+                        const ext  = imageFiles[i].type.includes('png') ? 'PNG' : 'JPEG';
+                        const dim  = await getImgSize(b64);
+
+                        // sfondo grigio chiaro per lo slot
+                        doc.setFillColor(230,230,230);
+                        doc.rect(ix, y, slotW, slotH, 'F');
+
+                        const scale  = Math.min(slotW/dim.w, slotH/dim.h);
+                        const drawW  = dim.w*scale;
+                        const drawH  = dim.h*scale;
+                        const offX   = ix + (slotW-drawW)/2;
+                        const offY   = y  + (slotH-drawH)/2;
+
+                        doc.addImage(b64, ext, offX, offY, drawW, drawH, undefined, 'MEDIUM');
+                        ix += slotW + gap;
                     }
-                    y += imgH + 5;
-                    rule(4);
+                    y += slotH + 4;
+                    rule(3);
                 }
 
-                // ── Disclaimer ────────────────────────────────────────
-                const DISC = "Con la sottoscrizione del presente documento/verbale di fine lavori, il Committente dichiara di aver verificato l'opera installata in ogni sua parte e di attestarne la corretta e completa esecuzione a regola d'arte, come da accordi e specifiche tecniche, sollevando l'Appaltatore da ogni responsabilità per vizi o difformità riconoscibili al momento della verifica. L'accettazione dell'opera senza riserve esonera l'Appaltatore dalla garanzia per i vizi e le difformità che erano noti al Committente o che avrebbero potuto essere facilmente riconosciuti al momento del collaudo/verifica dell'installazione. Eventuali difetti o vizi non apparenti dovranno essere denunciati per iscritto all'Appaltatore, a pena di decadenza, entro e non oltre otto giorni dalla loro scoperta.";
+                // ── Disclaimer (compatto) ──────────────────────────────
+                const DISC = "Con la sottoscrizione del presente report di fine intervento, il Cliente dichiara:\n\n1. Che sul prodotto sono state eseguite esclusivamente le operazioni indicate alla voce \"tipo di intervento\" nonché quelle di controllo del regolare funzionamento, senza alcuna modifica strutturale o alterazione delle caratteristiche tecniche.\n\n2. Che il Responsabile del punto vendita è stato presente per tutta la durata dell'intervento, ha supervisionato le operazioni effettuate e i relativi maneggiamenti di denaro, sollevando il manutentore da ogni responsabilità in ordine a eventuali ammanchi o contestazioni relativi al denaro contenuto nel prodotto.\n\n3. Di aver ricevuto, laddove si sia in ipotesi di installazione del prodotto, la formazione sul funzionamento dello stesso.\n\n4. Di aver verificato, al termine dell'intervento del manutentore, il regolare funzionamento del prodotto in ogni sua parte.\n\n5. Che resta salva la garanzia pari a mesi 3 (tre) del componente riparato, a 6 (sei) mesi laddove sostituito nel rispetto dei termini richiesti dal prodotto con un analogo pezzo rigenerato e a 1 (uno) anno laddove sostituito con un pezzo nuovo.";
+                doc.setFont('helvetica','italic'); doc.setFontSize(6.3);
                 const discLines = doc.splitTextToSize(DISC, CW-4);
-                const discH     = discLines.length * 3.8 + 6;
-                need(discH + 4);
+                const discLH    = 2.9;
+                const discH     = discLines.length * discLH + 4;
+                need(discH + 3);
                 doc.setFillColor(250,250,250); doc.setDrawColor(...SEP); doc.setLineWidth(0.2);
                 doc.rect(ML, y-2, CW, discH, 'FD');
-                doc.setFont('helvetica','italic'); doc.setFontSize(7); doc.setTextColor(...G6);
-                discLines.forEach(line => { doc.text(line, ML+2, y+1); y += 3.8; });
-                y += 7;
-                rule(4);
+                doc.setFont('helvetica','italic'); doc.setFontSize(6.3); doc.setTextColor(...G6);
+                discLines.forEach(line => { doc.text(line, ML+2, y+1); y += discLH; });
+                y += 5;
+                rule(3);
 
                 // ── Firme — garantisce che stiano sulla stessa pagina ─
-                const SIG_H = 42;
-                const needH = 10 + 6 + 4 + SIG_H + 6; // titolo+nomi+label+box+padding
+                const SIG_H = 32;
+                const needH = 8 + 5 + 4 + SIG_H + 4; // titolo+nomi+label+box+padding
                 if (y + needH > FOOT) { doc.addPage(); y = MT; }
 
                 secHead('Firme');
@@ -700,16 +723,16 @@
                 const sx2 = ML + sw + 8;
 
                 // Nomi
-                doc.setFont('helvetica','normal'); doc.setFontSize(9); doc.setTextColor(...G8);
+                doc.setFont('helvetica','normal'); doc.setFontSize(8.5); doc.setTextColor(...G8);
                 doc.text(formData.get('cliente_firma_nome')   || 'N/D', ML,  y);
                 doc.text(formData.get('installer_firma_nome') || 'N/D', sx2, y);
-                y += 5;
+                y += 4.5;
 
                 // Etichette
-                doc.setFont('helvetica','bold'); doc.setFontSize(8); doc.setTextColor(...G6);
+                doc.setFont('helvetica','bold'); doc.setFontSize(7.5); doc.setTextColor(...G6);
                 doc.text('Firma Cliente',                    ML,  y);
                 doc.text('Firma Installatore / Manutentore', sx2, y);
-                y += 4;
+                y += 3.5;
 
                 // Box firme con bordo blu
                 doc.setFillColor(239,246,255);
@@ -723,7 +746,7 @@
                 doc.addImage(cC.toDataURL('image/png'), 'PNG', ML,  y, sw, SIG_H);
                 doc.addImage(iC.toDataURL('image/png'), 'PNG', sx2, y, sw, SIG_H);
 
-                y += SIG_H + 6;
+                y += SIG_H + 4;
 
                 // ── Numeri di pagina ──────────────────────────────────
                 addPageNumbers();
